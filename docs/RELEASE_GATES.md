@@ -1,15 +1,16 @@
 # Evidence and review gates
 
-Every target needs independently verified source commit/tree and fixture digest,
-including a source graph that covers transitively imported `.atto` modules.
-A hash of only `apps/<name>` is insufficient when the guest imports a shared
-vendored UI module. Provenance `/3` uses `atto-xp-source-graph-v3` and
-rejects unknown or escaped module imports. Older `/1` and `/2` receipts
-must not be silently promoted to `/3`.
+Every target needs independently verified source commit/tree and fixture
+digest, compiler source and binary digest, linked native artifact digest,
+CI run attempt, stepful job logs with actual test invocations, negative-test
+case outcomes, and independent security approval. Every higher stage also
+retains earlier proof.
 
-compiler source and binary digest, linked native artifact digest, CI run attempt,
-stepful job logs with actual test invocations, negative-test case outcomes and
-independent security approval. Every higher stage also retains earlier proof.
+The source digest must cover the **transitive .atto import graph**. A hash
+of only `apps/<name>` is insufficient when the guest imports a vendored
+UI module. Provenance `/3` uses `atto-xp-source-graph-v3` and rejects
+unknown or escaped module imports. Older `/1` and `/2` receipts must not
+be silently promoted to `/3`.
 
 ## Compiler input identity
 
